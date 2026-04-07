@@ -1,0 +1,5 @@
+{
+  "name": "OmniAgent: Multi-Platform AI Manager",
+  "description": "An AI-powered agent for automating Telegram, Discord, and YouTube. Features include auto-posting, video generation, and cross-platform management.",
+  "requestFramePermissions": []
+}

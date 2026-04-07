@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "bots": {
+      "title": "Bot Configuration",
+      "description": "Stores credentials and settings for Telegram, Discord, and YouTube bots.",
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["telegram", "discord", "youtube"],
+          "description": "The platform this bot belongs to."
+        },
+        "token": {
+          "type": "string",
+          "description": "The API token or secret for the bot."
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the bot."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive"],
+          "description": "Current status of the bot."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who owns this bot."
+        }
+      },
+      "required": ["platform", "token", "userId"]
+    },
+    "posts": {
+      "title": "Automated Posts",
+      "description": "Stores content generated for automated posting.",
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["telegram", "discord", "youtube"],
+          "description": "Target platform for the post."
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content of the post."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "Optional URL for image or video."
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the post should be published."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "published", "failed"],
+          "description": "Current status of the post."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who created this post."
+        }
+      },
+      "required": ["platform", "content", "userId"]
+    }
+  },
+  "firestore": {
+    "/bots/{botId}": {
+      "schema": "bots",
+      "description": "Collection of bot configurations."
+    },
+    "/posts/{postId}": {
+      "schema": "posts",
+      "description": "Collection of automated posts."
+    }
+  }
+}
